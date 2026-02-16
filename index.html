@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luhvv Split</title>
+
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Split layout */
+.split {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* Vertical divider */
+.divider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  z-index: 5;
+}
+
+/* Each side */
+.video-side {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Label numbers */
+.label {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 28px;
+  color: rgba(255,255,255,0.7);
+  z-index: 6;
+  letter-spacing: 2px;
+}
+
+/* Video */
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+  opacity: 1;
+  filter: blur(0px);
+}
+
+/* Controls */
+.controls {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+button {
+  padding: 12px 26px;
+  background: #111;
+  border: 1px solid #333;
+  color: #caa6ff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  border-color: #caa6ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="split">
+
+  <div class="video-side">
+    <div class="label">1</div>
+    <video id="vid1" autoplay muted loop playsinline>
+      <source src="videos/video1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-side">
+    <div class="label">2</div>
+    <video id="vid2" autoplay muted loop playsinline>
+      <source src="videos/video2.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="divider"></div>
+
+</div>
+
+<div class="controls">
+  <button onclick="toggleFade()">fade</button>
+  <button onclick="toggleBlur()">blur</button>
+</div>
+
+<script>
+const vids = [
+  document.getElementById("vid1"),
+  document.getElementById("vid2")
+];
+
+let faded = false;
+let blurred = false;
+
+function toggleFade() {
+  faded = !faded;
+  vids.forEach(v => {
+    v.style.opacity = faded ? "0.2" : "1";
+  });
+}
+
+function toggleBlur() {
+  blurred = !blurred;
+  vids.forEach(v => {
+    v.style.filter = blurred ? "blur(20px)" : "blur(0px)";
+  });
+}
+</script>
+
+</body>
+</html>
